@@ -324,3 +324,18 @@ li input[type=checkbox]{
 @media (prefers-reduced-motion: reduce){
   * { transition: none !important; animation: none !important; }
 }
+
+
+/* Small theme-toggle addition */
+.theme-toggle {
+  padding: 7px 11px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+@media (max-width: 560px) {
+  .theme-toggle {
+    align-self: flex-start;
+  }
+}
