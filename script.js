@@ -1,11 +1,36 @@
 (function(){
   var KEY = "todo-tasks-v1";
+  var THEME_KEY = "todo-theme-v1";
   var tasks = load();
   var editingId = null;
 
   var input = document.getElementById("newTask");
   var pendingList = document.getElementById("pendingList");
   var completedList = document.getElementById("completedList");
+  var themeToggle = document.getElementById("themeToggle");
+
+  function applyTheme(theme){
+    if(theme === "light" || theme === "dark"){
+      document.documentElement.setAttribute("data-theme", theme);
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    themeToggle.textContent = theme === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+    themeToggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+  }
+  function toggleTheme(){
+    var current = document.documentElement.getAttribute("data-theme");
+    var systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = (current || (systemDark ? "dark" : "light")) === "dark" ? "light" : "dark";
+    try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+    applyTheme(next);
+  }
+  try {
+    var savedTheme = localStorage.getItem(THEME_KEY);
+    applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system");
+  } catch(e) { applyTheme("system"); }
+  themeToggle.addEventListener("click", toggleTheme);
 
   function load(){
     try {
