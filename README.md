@@ -1,20 +1,26 @@
 # To-Do Web App
 
-A clean, responsive to-do list built with **HTML5, CSS3 and vanilla JavaScript**. It uses browser `localStorage` for persistence and requires no framework, dependency or build step.
+A simple, responsive task manager built with **HTML5, CSS3 and vanilla JavaScript**. It helps organise everyday tasks and saves them in the browser, without requiring an account or backend.
 
 ## Features
 
-- Add tasks with the input field and **Add task** button, or press **Enter**
-- Move tasks between **Pending tasks** and **Completed tasks**
-- Edit tasks inline with **Save** / **Enter** or **Cancel** / **Esc**
-- Delete tasks permanently
-- Live pending and completed counters
-- Timestamps for when tasks were added and completed
-- Persistent data with `localStorage`
-- Responsive mobile layout
-- Light/dark theme based on system preference
-- Keyboard-friendly controls
-- User task text is rendered with `textContent` instead of `innerHTML`
+- Add tasks using the button or Enter key
+- Mark tasks as pending or completed
+- Edit task names or delete tasks
+- View pending and completed task counts
+- See task creation and completion times
+- Save tasks automatically with browser `localStorage`
+- Switch between light and dark themes
+- Keep the selected theme after refreshing the page
+- Responsive layout for desktop and mobile screens
+
+## Run Locally
+
+No installation is required.
+
+1. Clone or download this repository.
+2. Open the project folder.
+3. Open `index.html` in a modern web browser.
 
 ## Project Structure
 
@@ -26,43 +32,25 @@ todo-app/
 └── README.md
 ```
 
-## Run Locally
-
-No installation or server is required. Clone the repository and open `index.html` in any modern browser.
-
 ## How It Works
 
-The application keeps one `tasks` array. Each task has:
+The app stores tasks in a JavaScript array. Each task includes an ID, task text, completion status, and timestamps. Changes are saved to browser `localStorage), so tasks remain available after a page refresh in the same browser.
 
-```js
-{ id, text, done, added, completed }
-```
+The theme preference is stored separately. Choose Light mode or Dark mode from the top of the page, or leave the setting untouched to follow the device's appearance preference.
 
-`render()` rebuilds both task lists from the current array after every change so the UI stays synchronized with the data.
-
-Every change calls `save()`, which stores the array in `localStorage` under the key `todo-tasks-v1`. On startup, `load()` reads the saved data and safely falls back to an empty list if storage is unavailable or invalid.
-
-Task text is inserted with `textContent`, never `innerHTML`, so user-entered task text is not interpreted as HTML.
-
-## Reset Saved Data
-
-Open the browser developer console and run:
-
-```js
-localStorage.removeItem("todo-tasks-v1");
-```
-
-Then refresh the page.
+Task text is added using DOM text nodes rather than being interpreted as HTML.
 
 ## Technologies
 
 - HTML5
 - CSS3
 - Vanilla JavaScript (ES6+)
-- Web Storage API
-- Responsive design
-- Accessibility-friendly semantic markup
+- Browser Web Storage API
 
-## License
+## Learning Outcomes
 
-This project is available for learning and personal portfolio use.
+Practiced DOM manipulation, event handling, array methods, browser storage, theme preferences, and responsive styling.
+
+## Author
+
+**Shaik Faisal** · [GitHub](https://github.com/faisalshaik78)
